@@ -1,0 +1,454 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Petualangan Matematika Kelas 3</title>
+<style>
+:root{--biru:#2563eb;--hijau:#15803d;--merah:#dc2626;--kuning:#fbbf24;--ungu:#7c3aed;--teks:#172554;--latar:#eef6ff}
+*{box-sizing:border-box}
+body{margin:0;font-family:"Trebuchet MS","Segoe UI",sans-serif;background:var(--latar);color:var(--teks);font-size:18px;line-height:1.5}
+header{background:linear-gradient(120deg,#1d4ed8,#7c3aed);color:#fff;padding:14px 16px;text-align:center}
+header h1{margin:0;font-size:clamp(20px,4.5vw,32px)}
+header p{margin:2px 0 0;font-size:15px}
+nav{position:sticky;top:0;z-index:5;background:#fff;display:flex;gap:8px;overflow-x:auto;padding:10px;box-shadow:0 2px 8px #0002}
+nav button{white-space:nowrap;flex:1 0 auto}
+main{max-width:900px;margin:auto;padding:16px}
+button{font:inherit;font-weight:bold;border:2px solid #bfdbfe;background:#fff;color:var(--teks);border-radius:12px;padding:9px 15px;cursor:pointer;min-height:46px}
+button:hover:not(:disabled){border-color:var(--biru)}
+button:disabled{cursor:default;opacity:.6}
+button.utama,button.aktif{background:var(--biru);border-color:var(--biru);color:#fff}
+input{font:inherit;border:2px solid #93c5fd;border-radius:10px;padding:8px 10px;max-width:100%}
+input[type=number]{width:105px;text-align:center}
+input[type=range]{width:100%;padding:0}
+.kartu{background:#fff;border-radius:18px;padding:18px;margin-bottom:16px;box-shadow:0 3px 12px #1e3a8a1a}
+h2,h3{margin:0 0 8px;line-height:1.25}
+.baris{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:10px 0}
+.tengah{justify-content:center;text-align:center}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+.menu{text-align:left;padding:16px}
+.menu span{display:block;font-size:34px}
+.menu small{display:block;font-weight:normal}
+.besar{font-size:clamp(26px,7vw,40px);font-weight:bold;text-align:center;margin:8px 0}
+.info{background:#fef9c3;border-left:6px solid var(--kuning);border-radius:10px;padding:10px 14px;margin:10px 0}
+.umpan{min-height:28px;font-weight:bold;margin:8px 0}
+.benar-t{color:var(--hijau)}.salah-t{color:var(--merah)}
+.blok-wadah{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;text-align:center}
+.kolom{border:2px dashed #93c5fd;border-radius:12px;padding:8px}
+.isi{display:flex;flex-wrap:wrap;gap:4px;justify-content:center;align-content:flex-start;min-height:96px;margin:8px 0}
+.ratus{width:40px;height:40px;background:repeating-linear-gradient(#0000 0 3px,#fff8 3px 4px),repeating-linear-gradient(90deg,#2563eb 0 3px,#bfdbfe 3px 4px)}
+.puluh{width:6px;height:40px;background:repeating-linear-gradient(#16a34a 0 3px,#bbf7d0 3px 4px)}
+.satu{width:11px;height:11px;background:var(--kuning);border-radius:2px}
+.pm button{min-width:46px}
+table.susun{margin:10px auto;border-collapse:collapse;font-size:30px;font-weight:bold;text-align:center}
+table.susun td,table.susun th{min-width:62px;padding:2px 8px}
+table.susun th{font-size:14px}
+table.susun tr.garis td{border-top:4px solid var(--teks)}
+.kecil{font-size:17px;color:var(--ungu)}
+.array{display:flex;flex-direction:column;gap:6px;align-items:center;margin:12px 0;overflow-x:auto}
+.array div{display:flex;gap:6px}
+.titik{width:22px;height:22px;border-radius:50%;background:var(--ungu);flex:none}
+.piring{border:3px solid #f59e0b;background:#fffbeb;border-radius:16px;padding:8px;min-width:100px;min-height:90px;text-align:center;font-size:22px;max-width:190px}
+.opsi{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:10px;margin-top:12px}
+.opsi button{text-align:left}
+.opsi button.pilih{background:#dbeafe;border-color:var(--biru)}
+.opsi button.ok{background:#dcfce7;border-color:var(--hijau);opacity:1}
+.opsi button.no{background:#fee2e2;border-color:var(--merah);opacity:1}
+.nomor{display:flex;flex-wrap:wrap;gap:6px}
+.nomor button{min-width:46px;padding:6px}
+.nomor button.isi-j{background:#dbeafe}
+.nomor button.sekarang{background:var(--biru);color:#fff}
+.progres{height:12px;background:#dbeafe;border-radius:9px;overflow:hidden}
+.progres div{height:100%;background:var(--hijau);transition:width .3s}
+.skor{font-size:72px;font-weight:bold;text-align:center;color:var(--biru);line-height:1.1}
+.tabel-wadah{overflow-x:auto}
+table.hasil{width:100%;border-collapse:collapse;font-size:16px}
+table.hasil td,table.hasil th{border:1px solid #cbd5e1;padding:6px 8px;text-align:left}
+@media print{nav,header p,.tanpa-cetak{display:none!important}body{background:#fff;font-size:13px}.kartu{box-shadow:none}header{color:#000;background:none}}
+</style>
+</head>
+<body>
+<header>
+  <h1>🚀 Petualangan Matematika Kelas 3</h1>
+  <p>SDS Harapan Sejahtera • Persiapan ASAS 1 • Tahun Ajaran 2026/2027</p>
+</header>
+<nav id="nav"></nav>
+<main id="app"></main>
+
+<script>
+const $ = s => document.querySelector(s);
+const app = $('#app');
+const acak = (a,b) => Math.floor(Math.random()*(b-a+1))+a;
+const kocok = a => { a=[...a]; for(let i=a.length-1;i>0;i--){const j=acak(0,i);[a[i],a[j]]=[a[j],a[i]];} return a; };
+const aman = s => String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+
+/* ---------- Suara ---------- */
+let suara = true, audio;
+function bunyi(benar){
+  if(!suara) return;
+  try{
+    audio = audio || new (window.AudioContext||window.webkitAudioContext)();
+    (benar?[523,659,784]:[220,180]).forEach((f,i)=>{
+      const o=audio.createOscillator(), g=audio.createGain(), t=audio.currentTime+i*0.12;
+      o.frequency.value=f; g.gain.setValueAtTime(0.12,t); g.gain.exponentialRampToValueAtTime(0.001,t+0.15);
+      o.connect(g); g.connect(audio.destination); o.start(t); o.stop(t+0.16);
+    });
+  }catch(e){}
+}
+function umpan(el, benar, teks){
+  el.className='umpan '+(benar?'benar-t':'salah-t');
+  el.textContent=(benar?'✅ ':'❌ ')+teks; bunyi(benar);
+}
+function terbilang(n){
+  const s=['nol','satu','dua','tiga','empat','lima','enam','tujuh','delapan','sembilan','sepuluh','sebelas'];
+  if(n<12) return s[n];
+  if(n<20) return s[n-10]+' belas';
+  if(n<100) return s[Math.floor(n/10)]+' puluh'+(n%10?' '+s[n%10]:'');
+  if(n<200) return 'seratus'+(n%100?' '+terbilang(n%100):'');
+  if(n<1000) return s[Math.floor(n/100)]+' ratus'+(n%100?' '+terbilang(n%100):'');
+  return 'seribu';
+}
+function bacaInput(id,min,max){
+  const v=$(id).value.trim(), n=Number(v);
+  return v!=='' && Number.isInteger(n) && n>=min && n<=max ? n : null;
+}
+
+/* ---------- Navigasi ---------- */
+const HALAMAN = [
+  ['beranda','🏠 Beranda'],['bilangan','🔢 Bilangan'],['hitung','➕ Tambah & Kurang'],
+  ['kali','✖️ Kali & Bagi'],['kalimat','🔲 Kalimat Matematika'],['game','🎮 Game'],['soal','📝 Soal ASAS']
+];
+function buka(id){
+  $('#nav').innerHTML = HALAMAN.map(([k,t])=>`<button class="${k===id?'aktif':''}" onclick="buka('${k}')">${t}</button>`).join('');
+  RENDER[id](); window.scrollTo(0,0);
+}
+
+/* ---------- Beranda ---------- */
+function beranda(){
+  const m=[['bilangan','🔢','Bilangan sampai 1.000','Nilai tempat, membaca, membandingkan, mengurutkan'],
+    ['hitung','➕','Tambah & Kurang','Cara bersusun, menyimpan, dan meminjam'],
+    ['kali','✖️','Kali & Bagi','Penjumlahan dan pengurangan berulang'],
+    ['kalimat','🔲','Kalimat Matematika','Mencari bilangan yang belum diketahui'],
+    ['game','🎮','Game Kumpul Bintang','10 tantangan acak'],
+    ['soal','📝','Soal ASAS 1','20 pilihan ganda dan 5 isian']];
+  app.innerHTML=`<div class="kartu"><h2>Halo, Anak Hebat! 👋</h2>
+  <p>Pelajari materinya, coba alat peraganya, mainkan game, lalu kerjakan soal.</p>
+  <button onclick="suara=!suara;this.textContent=suara?'🔊 Suara nyala':'🔇 Suara mati'">${suara?'🔊 Suara nyala':'🔇 Suara mati'}</button></div>
+  <div class="grid">${m.map(x=>`<button class="menu" onclick="buka('${x[0]}')"><span>${x[1]}</span>${x[2]}<small>${x[3]}</small></button>`).join('')}</div>`;
+}
+
+/* ---------- Bilangan ---------- */
+let nt=[4,7,2], seribu=false, urut={};
+function bilangan(){
+  app.innerHTML=`
+  <div class="kartu"><h2>🧱 Nilai Tempat</h2>
+    <p>Bilangan tiga angka terdiri atas <b>ratusan, puluhan,</b> dan <b>satuan</b>. Tekan + atau − untuk menyusun bilangan.</p>
+    <div id="nt"></div></div>
+  <div class="kartu"><h2>✍️ Membaca Lambang Bilangan</h2>
+    <p>Ketik bilangan 0 sampai 1.000. Contoh: <b>tiga ratus lima</b> ditulis <b>305</b>.</p>
+    <div class="baris"><input type="number" id="baca" min="0" max="1000" value="305" oninput="tampilBaca()"></div>
+    <div class="info" id="hasilBaca"></div></div>
+  <div class="kartu"><h2>⚖️ Membandingkan</h2>
+    <p>Bandingkan <b>ratusan</b> dahulu, lalu <b>puluhan</b>, lalu <b>satuan</b>. Pilih tanda yang tepat!</p>
+    <div class="besar" id="soalBanding"></div>
+    <div class="baris tengah">${['>','<','='].map(t=>`<button onclick="cekBanding('${t==='>'?'gt':t==='<'?'lt':'eq'}')" style="font-size:28px;min-width:70px">${t==='>'?'&gt;':t==='<'?'&lt;':'='}</button>`).join('')}
+    <button onclick="soalBanding()">Soal baru ↻</button></div>
+    <p class="tengah">&gt; lebih dari • &lt; kurang dari • = sama dengan</p><div class="umpan tengah" id="uBanding"></div></div>
+  <div class="kartu"><h2>📶 Mengurutkan</h2><p id="perintahUrut"></p>
+    <div class="baris tengah" id="pilihanUrut"></div><div class="besar" id="jawabanUrut"></div>
+    <div class="umpan tengah" id="uUrut"></div><div class="baris tengah"><button onclick="soalUrut()">Soal baru ↻</button></div></div>`;
+  gambarNT(); tampilBaca(); soalBanding(); soalUrut();
+}
+function gambarNT(){
+  const n = seribu?1000:nt[0]*100+nt[1]*10+nt[2];
+  const nama=['Ratusan','Puluhan','Satuan'], kelas=['ratus','puluh','satu'];
+  $('#nt').innerHTML=`<div class="blok-wadah">${nama.map((x,i)=>`<div class="kolom"><b>${x}</b><div class="isi">${`<i class="${kelas[i]}"></i>`.repeat(seribu?(i?0:10):nt[i])}</div>
+    <div class="pm"><button aria-label="Kurangi ${x}" onclick="ubahNT(${i},-1)">−</button> <button aria-label="Tambah ${x}" onclick="ubahNT(${i},1)">+</button></div></div>`).join('')}</div>
+    <div class="besar">${n.toLocaleString('id-ID')}</div>
+    <div class="info">${seribu?'1.000 = 10 ratusan':`${n} = ${nt[0]*100} + ${nt[1]*10} + ${nt[2]}<br>Angka <b>${nt[0]}</b> (ratusan) bernilai <b>${nt[0]*100}</b>, angka <b>${nt[1]}</b> (puluhan) bernilai <b>${nt[1]*10}</b>, angka <b>${nt[2]}</b> (satuan) bernilai <b>${nt[2]}</b>.`}<br>Dibaca: <b>${terbilang(n)}</b></div>
+    <button onclick="seribu=!seribu;gambarNT()">${seribu?'Kembali':'Lihat bilangan 1.000'}</button>`;
+}
+function ubahNT(i,d){ seribu=false; nt[i]=Math.min(9,Math.max(0,nt[i]+d)); gambarNT(); }
+function tampilBaca(){
+  const n=bacaInput('#baca',0,1000);
+  $('#hasilBaca').textContent = n===null?'Masukkan bilangan 0 sampai 1.000.':`${n.toLocaleString('id-ID')} dibaca: ${terbilang(n)}`;
+}
+let banding=[562,526];
+function soalBanding(){
+  const a=acak(100,999); let b=acak(100,999);
+  if(Math.random()<.5) b=Number(String(a).split('').reverse().join(''));
+  if(b<100) b=acak(100,999);
+  banding=[a,b]; $('#soalBanding').textContent=`${a}  ⬜  ${b}`; $('#uBanding').textContent='';
+}
+function cekBanding(t){
+  const [a,b]=banding, k=a>b?'gt':a<b?'lt':'eq', s={gt:'>',lt:'<',eq:'='}[k];
+  if(t===k){ $('#soalBanding').textContent=`${a} ${s} ${b}`; umpan($('#uBanding'),true,'Hebat, jawabanmu benar!'); }
+  else umpan($('#uBanding'),false,'Coba lagi. Bandingkan ratusannya dahulu.');
+}
+function soalUrut(){
+  const set=new Set(), d=kocok([1,2,3,4,5,6,7,8,9]).slice(0,3);
+  while(set.size<4){ const p=kocok(d); set.add(p[0]*100+p[1]*10+p[2]); }
+  const naik=Math.random()<.5;
+  urut={kunci:[...set].sort((a,b)=>naik?a-b:b-a),langkah:0};
+  $('#perintahUrut').innerHTML=`Tekan bilangan secara berurutan dari yang <b>${naik?'TERKECIL':'TERBESAR'}</b>.`;
+  $('#pilihanUrut').innerHTML=kocok([...set]).map(x=>`<button style="font-size:26px" onclick="pilihUrut(this,${x})">${x}</button>`).join('');
+  $('#jawabanUrut').textContent=''; $('#uUrut').textContent='';
+}
+function pilihUrut(btn,x){
+  if(x!==urut.kunci[urut.langkah]) return umpan($('#uUrut'),false,'Belum tepat, pilih bilangan lain.');
+  btn.disabled=true; urut.langkah++;
+  $('#jawabanUrut').textContent=urut.kunci.slice(0,urut.langkah).join(' → ');
+  if(urut.langkah===4) umpan($('#uUrut'),true,'Urutanmu benar semua!'); else $('#uUrut').textContent='';
+}
+
+/* ---------- Tambah & Kurang ---------- */
+let op='+', susun={};
+function hitung(){
+  app.innerHTML=`
+  <div class="kartu"><h2>🧮 Hitung Bersusun Langkah demi Langkah</h2>
+    <p>Pilih contoh, atau ketik bilanganmu sendiri (sampai 100). Lalu tekan <b>Langkah berikutnya</b>.</p>
+    <div class="baris">${[[34,'+',25,'Tanpa menyimpan'],[47,'+',38,'Menyimpan'],[78,'-',25,'Tanpa meminjam'],[62,'-',27,'Meminjam']].map(c=>`<button onclick="contoh(${c[0]},'${c[1]}',${c[2]})">${c[3]}</button>`).join('')}</div>
+    <div class="baris tengah"><input type="number" id="a" aria-label="Bilangan pertama" min="0" max="100">
+      <button id="tOp" style="font-size:26px;min-width:60px" aria-label="Ganti operasi" onclick="op=op==='+'?'-':'+';mulai()"></button>
+      <input type="number" id="b" aria-label="Bilangan kedua" min="0" max="100"><button class="utama" onclick="mulai()">Susun</button></div>
+    <div id="papan"></div></div>
+  <div class="kartu"><h2>💡 Kata Kunci Soal Cerita</h2>
+    <div class="grid"><div class="info"><b>➕ Penjumlahan:</b> digabung, diberi, seluruhnya</div>
+    <div class="info"><b>➖ Pengurangan:</b> diambil, diberikan kepada orang lain, sisa</div></div>
+    <p>Baca seluruh ceritanya. Perhatikan apakah benda itu <b>bertambah</b> atau <b>berkurang</b>.</p></div>`;
+  contoh(47,'+',38);
+}
+function contoh(a,o,b){ $('#a').value=a; $('#b').value=b; op=o; mulai(); }
+function mulai(){
+  $('#tOp').textContent=op==='+'?'+':'−';
+  const a=bacaInput('#a',0,100), b=bacaInput('#b',0,100);
+  if(a===null||b===null||(op==='+'&&a+b>100)||(op==='-'&&b>a)){
+    $('#papan').innerHTML=`<p class="salah-t">${op==='+'?'Isi dua bilangan dengan jumlah paling besar 100.':'Isi bilangan 0–100. Bilangan pertama tidak boleh lebih kecil dari bilangan kedua.'}</p>`; return;
+  }
+  susun={a,b,o:op,l:0}; gambarSusun();
+}
+function gambarSusun(){
+  const {a,b,o,l}=susun, h=o==='+'?a+b:a-b, tiga=Math.max(a,b,h)>=100;
+  const dg=(n,p)=> p===1||n>=p ? Math.floor(n/p)%10 : '';
+  const sa=a%10, sb=b%10, simpan=o==='+'&&sa+sb>=10, pinjam=o==='-'&&sa<sb;
+  const pa=Math.floor(a/10), pb=Math.floor(b/10);
+  const langkah=[];
+  if(o==='+'){
+    langkah.push(`Jumlahkan <b>satuan</b>: ${sa} + ${sb} = ${sa+sb}.`+(simpan?` Tulis ${(sa+sb)%10}, simpan 1 puluhan.`:''));
+    langkah.push(`Jumlahkan <b>puluhan</b>: ${simpan?'1 + ':''}${pa} + ${pb} = ${pa+pb+(simpan?1:0)}.`);
+  } else {
+    langkah.push(pinjam?`Satuan ${sa} tidak cukup dikurangi ${sb}. Pinjam 1 puluhan: ${sa+10} − ${sb} = ${sa+10-sb}.`:`Kurangkan <b>satuan</b>: ${sa} − ${sb} = ${sa-sb}.`);
+    langkah.push(`Kurangkan <b>puluhan</b>: ${pa-(pinjam?1:0)} − ${pb} = ${pa-(pinjam?1:0)-pb}.`);
+  }
+  const hs=l>=1?h%10:'?', hp=l>=2?(h>=10?Math.floor(h/10)%10:''):'?';
+  const r=(x,y,z,cls='',tanda='')=>`<tr class="${cls}">${tiga?`<td>${x}</td>`:''}<td>${y}</td><td>${z}</td><td>${tanda}</td></tr>`;
+  let atas='';
+  if(l>=1&&simpan) atas=r('','<span class="kecil">+1</span>','','');
+  if(l>=1&&pinjam) atas=r('',`<span class="kecil">${pa-1}</span>`,`<span class="kecil">${sa+10}</span>`);
+  $('#papan').innerHTML=`<table class="susun"><tr>${tiga?'<th>Ratusan</th>':''}<th>Puluhan</th><th>Satuan</th><th></th></tr>
+    ${atas}${r(dg(a,100),dg(a,10),dg(a,1))}${r(dg(b,100),dg(b,10),dg(b,1),'',o==='+'?'+':'−')}
+    ${r(l>=2&&h>=100?1:'',hp,hs,'garis')}</table>
+    ${langkah.slice(0,l).map((t,i)=>`<div class="info">Langkah ${i+1}: ${t}</div>`).join('')}
+    ${l>=2?`<div class="besar benar-t">${a} ${o==='+'?'+':'−'} ${b} = ${h}</div>`:''}
+    <div class="baris tengah"><button class="utama" ${l>=2?'disabled':''} onclick="susun.l++;gambarSusun()">Langkah berikutnya ▶</button><button onclick="susun.l=0;gambarSusun()">Ulangi</button></div>`;
+}
+
+/* ---------- Kali & Bagi ---------- */
+let bagi={};
+function kali(){
+  app.innerHTML=`
+  <div class="kartu"><h2>✖️ Perkalian = Penjumlahan Berulang</h2>
+    <p>Geser tombol, lalu perhatikan barisnya. Contoh soal cerita: 5 kotak, setiap kotak berisi 8 pensil, jadi 5 × 8 = 40 pensil.</p>
+    <label>Banyak baris (kelompok): <b id="lk"></b><input type="range" id="k" min="1" max="10" value="4" oninput="gambarKali()"></label>
+    <label>Isi tiap baris: <b id="li"></b><input type="range" id="i" min="1" max="10" value="6" oninput="gambarKali()"></label>
+    <div id="hasilKali"></div></div>
+  <div class="kartu"><h2>➗ Pembagian = Pengurangan Berulang</h2>
+    <p>Bagikan permen sama rata. Setiap putaran, setiap anak mendapat 1 permen.</p>
+    <div class="baris">${[[20,5],[36,4],[24,4],[12,3]].map(c=>`<button onclick="mulaiBagi(${c[0]},${c[1]})">${c[0]} : ${c[1]}</button>`).join('')}</div>
+    <div id="hasilBagi"></div></div>
+  <div class="kartu"><h2>🔁 Hubungan Perkalian dan Pembagian</h2>
+    <div class="besar">6 × 7 = 42</div><div class="besar">42 : 6 = 7</div><div class="besar">42 : 7 = 6</div></div>`;
+  gambarKali(); mulaiBagi(20,5);
+}
+function gambarKali(){
+  const k=+$('#k').value,i=+$('#i').value; $('#lk').textContent=k; $('#li').textContent=i;
+  $('#hasilKali').innerHTML=`<div class="array">${`<div>${'<span class="titik"></span>'.repeat(i)}</div>`.repeat(k)}</div>
+  <div class="info tengah">${k} × ${i} = ${Array(k).fill(i).join(' + ')} = <b>${k*i}</b></div>`;
+}
+function mulaiBagi(n,d){ bagi={n,d,p:0}; gambarBagi(); }
+function gambarBagi(){
+  const {n,d,p}=bagi, sisa=n-p*d;
+  $('#hasilBagi').innerHTML=`<p class="tengah">Permen yang belum dibagi: <b>${sisa}</b><br><span style="font-size:22px">${'🍬'.repeat(sisa)}</span></p>
+  <div class="baris tengah">${Array.from({length:d},(_,i)=>`<div class="piring">🧒 Anak ${i+1}<br>${'🍬'.repeat(p)}</div>`).join('')}</div>
+  <div class="info tengah">${n}${` − ${d}`.repeat(p)} = <b>${sisa}</b>${sisa===0?`<br>${d} dikurangkan <b>${p} kali</b>, jadi <b>${n} : ${d} = ${p}</b>`:''}</div>
+  <div class="baris tengah"><button class="utama" ${sisa===0?'disabled':''} onclick="bagi.p++;bunyi(true);gambarBagi()">Bagikan 1 putaran</button><button onclick="mulaiBagi(${n},${d})">Ulangi</button></div>`;
+}
+
+/* ---------- Kalimat Matematika ---------- */
+let kal={};
+function kalimat(){
+  const c=[['25 + □ = 40','□ = 40 − 25 = 15'],['50 − □ = 18','□ = 50 − 18 = 32'],['□ − 14 = 30','□ = 30 + 14 = 44'],
+  ['Ani punya 12 kelereng, lalu diberi beberapa sehingga menjadi 20.','12 + □ = 20, jadi □ = 8'],
+  ['Budi punya 30 kue. Setelah dijual, sisanya 11.','30 − □ = 11, jadi □ = 19']];
+  app.innerHTML=`<div class="kartu"><h2>🔲 Apa itu Kalimat Matematika?</h2>
+    <p>Kalimat yang ditulis dengan angka dan tanda hitung. Bagian yang belum diketahui ditulis dengan <b>□</b>.</p>
+    <p>Tekan kartu untuk melihat caranya:</p><div class="grid">${c.map(x=>`<button onclick="this.innerHTML=this.dataset.b?'${x[0]}':'${x[0]}<br><span class=benar-t>${x[1]}</span>';this.dataset.b=this.dataset.b?'':'1'">${x[0]}</button>`).join('')}</div></div>
+  <div class="kartu"><h2>🕵️ Detektif Kotak Misteri</h2><div class="besar" id="soalKal"></div>
+    <div class="baris tengah"><input type="number" id="jKal" aria-label="Isi kotak" onkeydown="if(event.key==='Enter')cekKal()"><button class="utama" onclick="cekKal()">Periksa</button>
+    <button onclick="$('#petunjuk').hidden=false">💡 Petunjuk</button><button onclick="soalKal()">Soal baru ↻</button></div>
+    <div class="info" id="petunjuk" hidden></div><div class="umpan tengah" id="uKal"></div></div>`;
+  soalKal();
+}
+function buatKalimat(){
+  const j=acak(0,2), x=acak(11,49), y=acak(11,49);
+  if(j===0) return {t:`${x} + □ = ${x+y}`,k:y,p:`□ = ${x+y} − ${x}`};
+  if(j===1) return {t:`${x+y} − □ = ${x}`,k:y,p:`□ = ${x+y} − ${x}`};
+  return {t:`□ − ${x} = ${y}`,k:x+y,p:`□ = ${y} + ${x}`};
+}
+function soalKal(){ kal=buatKalimat(); $('#soalKal').textContent=kal.t; $('#petunjuk').textContent='Hitung: '+kal.p; $('#petunjuk').hidden=true; $('#jKal').value=''; $('#uKal').textContent=''; }
+function cekKal(){
+  if($('#jKal').value==='') return;
+  const ok=Number($('#jKal').value)===kal.k;
+  umpan($('#uKal'),ok,ok?`Benar! □ = ${kal.k}`:'Belum tepat. Coba lihat petunjuk.');
+}
+
+/* ---------- Game ---------- */
+let g;
+function buatGame(){
+  const jenis=[
+    ()=>{const n=acak(100,999),i=acak(0,2),d=+String(n)[i];return {t:`Nilai angka yang berada di tempat ${['ratusan','puluhan','satuan'][i]} pada ${n} adalah ...`,k:d*[100,10,1][i]}},
+    ()=>{const n=acak(101,999);return {t:`Tulis lambang bilangan: ${terbilang(n)}`,k:n}},
+    ()=>{const a=acak(11,59),b=acak(11,40);return {t:`${a} + ${b} = ...`,k:a+b}},
+    ()=>{const a=acak(40,99),b=acak(11,39);return {t:`${a} − ${b} = ...`,k:a-b}},
+    ()=>{const a=acak(2,10),b=acak(2,10);return {t:`${a} × ${b} = ...`,k:a*b}},
+    ()=>{const a=acak(2,10),b=acak(2,10);return {t:`${a*b} : ${a} = ...`,k:b}},
+    ()=>{const q=buatKalimat();return {t:`${q.t}. Berapa isi □?`,k:q.k}}
+  ];
+  return kocok([...jenis,...kocok(jenis).slice(0,3)]).map(f=>f());
+}
+function game(){
+  app.innerHTML=`<div class="kartu tengah"><h2>🎮 Game Kumpul Bintang</h2><p>Jawab 10 tantangan. Jawaban benar mendapat ⭐.</p>
+  <button class="utama" onclick="g={s:buatGame(),i:0,b:0,sudah:false};gambarGame()">Mulai Main ▶</button></div>`;
+}
+function gambarGame(){
+  if(g.i>=10){
+    app.innerHTML=`<div class="kartu tengah"><h2>${g.b>=8?'🏆 Luar biasa!':g.b>=5?'👏 Bagus!':'💪 Ayo berlatih lagi!'}</h2><div class="skor">${g.b}/10</div>
+    <p style="font-size:30px">${'⭐'.repeat(g.b)}</p><button class="utama" onclick="buka('game')">Main lagi</button></div>`; return;
+  }
+  app.innerHTML=`<div class="kartu tengah"><p>Tantangan ${g.i+1} dari 10 • ⭐ ${g.b}</p><div class="progres"><div style="width:${g.i*10}%"></div></div>
+  <div class="besar">${g.s[g.i].t}</div><div class="baris tengah"><input type="number" id="jg" aria-label="Jawaban" onkeydown="if(event.key==='Enter')jawabGame()">
+  <button class="utama" id="tg" onclick="jawabGame()">Jawab</button></div><div class="umpan" id="ug"></div></div>`;
+  $('#jg').focus();
+}
+function jawabGame(){
+  if(g.sudah){ g.i++; g.sudah=false; gambarGame(); return; }
+  if($('#jg').value==='') return;
+  const k=g.s[g.i].k, ok=Number($('#jg').value)===k; if(ok) g.b++;
+  g.sudah=true; $('#jg').readOnly=true; $('#tg').textContent='Lanjut ▶';
+  umpan($('#ug'),ok,ok?'Benar! Kamu dapat ⭐':`Jawaban yang benar: ${k}`);
+}
+
+/* ---------- Soal ASAS ---------- */
+// [pertanyaan, [pilihan a-d], indeks kunci, pembahasan]
+const PG=[
+['Pada bilangan 352, angka 5 menempati nilai tempat ....',['satuan','puluhan','ratusan','ribuan'],1,'352 = 3 ratusan, 5 puluhan, 2 satuan.'],
+['Pada bilangan 647, nilai angka 6 adalah ....',['6','60','600','6.000'],2,'Angka 6 ada di tempat ratusan, nilainya 600.'],
+['Bilangan 258 dibaca ....',['dua ratus lima puluh delapan','dua ratus delapan puluh lima','lima ratus dua puluh delapan','delapan ratus lima puluh dua'],0,'258 = dua ratus + lima puluh + delapan.'],
+['Lambang bilangan empat ratus tiga puluh enam adalah ....',['346','463','634','436'],3,'4 ratusan, 3 puluhan, 6 satuan = 436.'],
+['375 .... 357. Tanda yang tepat adalah ....',['<','>','=','+'],1,'Ratusannya sama. Puluhan 7 lebih besar dari 5, jadi 375 > 357.'],
+['Bilangan 312, 123, dan 231 jika diurutkan dari yang terkecil adalah ....',['123, 231, 312','312, 231, 123','231, 123, 312','123, 312, 231'],0,'Bandingkan ratusannya: 1, 2, lalu 3.'],
+['Hasil dari 23 + 14 = ....',['27','36','37','47'],2,'Satuan 3 + 4 = 7, puluhan 2 + 1 = 3. Hasilnya 37.'],
+['Hasil dari 36 + 27 = ....',['53','63','513','62'],1,'6 + 7 = 13, tulis 3 simpan 1. Lalu 1 + 3 + 2 = 6. Hasilnya 63.'],
+['Siti mempunyai 25 kelereng. Ia diberi lagi 12 kelereng. Jumlah kelereng Siti sekarang adalah ....',['13','27','35','37'],3,'25 + 12 = 37.'],
+['Hasil dari 52 − 27 = ....',['25','35','79','36'],0,'Pinjam 1 puluhan: 12 − 7 = 5. Lalu 4 − 2 = 2. Hasilnya 25.'],
+['Budi mempunyai 40 permen. Sebanyak 15 permen diberikan kepada adiknya. Sisa permen Budi adalah ....',['55','35','25','15'],2,'40 − 15 = 25.'],
+['Bentuk perkalian dari 3 + 3 + 3 + 3 adalah ....',['3 × 3','4 × 3','4 + 3','4 × 4'],1,'Angka 3 dijumlahkan 4 kali, jadi 4 × 3.'],
+['Hasil dari 5 × 6 = ....',['11','25','35','30'],3,'6 + 6 + 6 + 6 + 6 = 30.'],
+['Ada 4 piring. Setiap piring berisi 5 kue. Jumlah kue seluruhnya adalah ....',['20','9','15','25'],0,'4 × 5 = 20.'],
+['Bentuk pembagian dari 12 − 3 − 3 − 3 − 3 = 0 adalah ....',['12 × 3','12 − 3','12 : 3','3 : 12'],2,'12 dikurangi 3 berulang sampai 0, yaitu 12 : 3 (hasilnya 4).'],
+['Jika 4 × 5 = 20, maka 20 : 4 = ....',['4','5','16','24'],1,'Pembagian adalah kebalikan perkalian, jadi 20 : 4 = 5.'],
+['12 + □ = 20. Angka yang tepat untuk mengisi □ adalah ....',['8','10','22','32'],0,'□ = 20 − 12 = 8.'],
+['Ani mempunyai 10 buku. Ia diberi beberapa buku lagi sehingga menjadi 18 buku. Kalimat matematika yang tepat adalah ....',['10 − □ = 18','□ + 18 = 10','10 + □ = 18','18 + 10 = □'],2,'Buku Ani bertambah dari 10 menjadi 18.'],
+['30 − □ = 10. Angka yang tepat untuk mengisi □ adalah ....',['10','20','30','40'],1,'□ = 30 − 10 = 20.'],
+['Dina mempunyai 15 balon. Beberapa balon pecah sehingga sisanya 9 balon. Kalimat matematika yang tepat adalah ....',['15 + □ = 9','□ − 15 = 9','9 − □ = 15','15 − □ = 9'],3,'Balon berkurang dari 15 menjadi 9.']
+];
+const ISIAN=[
+['523 = 500 + .... + 3',20,'523 = 500 + 20 + 3.'],
+['Hasil dari pengurangan bersusun ini adalah ....<table class="susun"><tr><td></td><td>75</td><td></td></tr><tr><td></td><td>32</td><td>−</td></tr><tr class="garis"><td></td><td>....</td><td></td></tr></table>',43,'75 − 32 = 43.'],
+['Ada 24 pensil dibagikan sama banyak kepada 4 anak. Setiap anak mendapat .... pensil.',6,'24 : 4 = 6.'],
+['Rani mempunyai 14 stiker. Ia diberi ibu beberapa stiker sehingga menjadi 19 stiker.<br><b>14 + .... = 19</b>',5,'19 − 14 = 5.'],
+['Edo mempunyai 20 roti. Beberapa roti dimakan sehingga sisanya 12 roti.<br><b>20 − .... = 12</b>',8,'20 − 12 = 8.']
+];
+const BAB=[['Bilangan Cacah sampai 1.000',[0,1,2,3,4,5,20],'bilangan'],['Penjumlahan dan Pengurangan',[6,7,8,9,10,21],'hitung'],
+['Perkalian dan Pembagian',[11,12,13,14,15,22],'kali'],['Kalimat Matematika',[16,17,18,19,23,24],'kalimat']];
+const TOTAL=PG.length+ISIAN.length;
+let u=null; // sesi soal tetap tersimpan saat pindah menu
+
+function soal(){
+  if(u) return u.selesai?hasil():gambarSoal();
+  app.innerHTML=`<div class="kartu"><h2>📝 Soal ASAS 1 Matematika Kelas 3</h2>
+  <p>20 pilihan ganda dan 5 isian singkat.</p>
+  <div class="baris"><label>Nama: <input id="nama" maxlength="60"></label><label>Kelas: <input id="kelas" maxlength="10" style="width:90px"></label></div>
+  <p class="salah-t" id="uMulai"></p>
+  <div class="grid"><button class="menu" onclick="mulaiSoal('latihan')"><span>🌱</span>Mode Latihan<small>Langsung tahu benar atau salah, disertai pembahasan</small></button>
+  <button class="menu" onclick="mulaiSoal('ujian')"><span>🏁</span>Mode Ujian<small>Nilai dan pembahasan muncul setelah selesai</small></button></div></div>`;
+}
+function mulaiSoal(mode){
+  const nama=$('#nama').value.trim();
+  if(!nama){ $('#uMulai').textContent='Tulis namamu dahulu, ya.'; return; }
+  u={mode,nama,kelas:$('#kelas').value.trim(),i:0,j:Array(TOTAL).fill(null),kunci:Array(TOTAL).fill(false),selesai:false};
+  gambarSoal();
+}
+const terisi = x => x!==null && x!=='';
+const betul = i => terisi(u.j[i]) && (i<20 ? u.j[i]===PG[i][2] : Number(u.j[i])===ISIAN[i-20][1]);
+function gambarSoal(konfirmasi){
+  const i=u.i, pg=i<20, q=pg?PG[i]:ISIAN[i-20], lat=u.mode==='latihan', kunci=u.kunci[i];
+  const jumlah=u.j.filter(terisi).length;
+  let isi;
+  if(pg){
+    isi=`<div class="opsi">${q[1].map((o,n)=>{let c=u.j[i]===n?'pilih':''; if(kunci) c=n===q[2]?'ok':u.j[i]===n?'no':'';
+      return `<button class="${c}" ${kunci?'disabled':''} onclick="pilih(${n})">${'abcd'[n]}. ${aman(o)}</button>`}).join('')}</div>`;
+  } else {
+    isi=`<div class="baris"><input type="number" id="isian" aria-label="Jawaban isian" value="${aman(u.j[i]??'')}" ${kunci?'readonly':''} oninput="u.j[${i}]=this.value;tandai()">
+    ${lat&&!kunci?'<button class="utama" onclick="periksaIsian()">Periksa</button>':''}</div>`;
+  }
+  app.innerHTML=`<div class="kartu"><div class="baris" style="justify-content:space-between"><b>${aman(u.nama)} • ${lat?'Latihan':'Ujian'}</b><span id="hit">Terjawab ${jumlah}/${TOTAL}</span></div>
+  <div class="progres"><div id="bar" style="width:${jumlah/TOTAL*100}%"></div></div>
+  <h3 style="margin-top:14px">${pg?'A. Pilihan Ganda':'B. Isian Singkat'} — Nomor ${pg?i+1:i-19}</h3><div>${q[0]}</div>${isi}
+  ${kunci?`<div class="info"><b class="${betul(i)?'benar-t':'salah-t'}">${betul(i)?'✅ Benar!':'❌ Belum tepat.'}</b> ${aman(q[pg?3:2])}</div>`:''}
+  <div class="baris" style="justify-content:space-between"><button ${i===0?'disabled':''} onclick="u.i--;gambarSoal()">◀ Sebelumnya</button>
+  ${i<TOTAL-1?'<button class="utama" onclick="u.i++;gambarSoal()">Berikutnya ▶</button>':''}</div></div>
+  <div class="kartu"><div class="nomor">${u.j.map((v,n)=>`<button id="no${n}" class="${n===i?'sekarang':terisi(v)?'isi-j':''}" onclick="u.i=${n};gambarSoal()">${n<20?n+1:'B'+(n-19)}</button>`).join('')}</div>
+  <div class="baris tengah">${konfirmasi?`<div class="info">Masih ada <b>${TOTAL-jumlah}</b> soal belum dijawab. Tetap selesai?<div class="baris tengah"><button onclick="gambarSoal()">Kembali mengerjakan</button><button class="utama" onclick="akhiri()">Ya, selesai</button></div></div>`
+  :'<button class="utama" onclick="cobaSelesai()">✔ Selesai & Lihat Nilai</button>'}</div></div>`;
+}
+function tandai(){
+  const n=u.j.filter(terisi).length; $('#hit').textContent=`Terjawab ${n}/${TOTAL}`; $('#bar').style.width=n/TOTAL*100+'%';
+}
+function pilih(n){
+  u.j[u.i]=n; if(u.mode==='latihan'){ u.kunci[u.i]=true; bunyi(betul(u.i)); } gambarSoal();
+}
+function periksaIsian(){
+  if(!terisi(u.j[u.i])) return; u.kunci[u.i]=true; bunyi(betul(u.i)); gambarSoal();
+}
+function cobaSelesai(){
+  if(u.j.every(terisi)) akhiri(); else { gambarSoal(true); window.scrollTo(0,document.body.scrollHeight); }
+}
+function akhiri(){ u.selesai=true; u.waktu=new Date().toLocaleDateString('id-ID',{day:'numeric',month:'long',year:'numeric'}); hasil(); window.scrollTo(0,0); }
+function hasil(){
+  const semua=[...Array(TOTAL).keys()], b=semua.filter(betul).length, nilai=Math.round(b/TOTAL*100);
+  const tampil=(i,v)=>!terisi(v)?'(kosong)':i<20?`${'abcd'[v]}. ${aman(PG[i][1][v])}`:aman(v);
+  app.innerHTML=`<div class="kartu tengah"><h2>Hasil ${u.mode==='latihan'?'Latihan':'Ujian'}</h2><p><b>${aman(u.nama)}</b>${u.kelas?' • Kelas '+aman(u.kelas):''} • ${u.waktu}</p>
+  <div class="skor">${nilai}</div><p>Benar ${b} dari ${TOTAL} soal</p><p>${nilai>=85?'🏆 Luar biasa!':nilai>=70?'👏 Bagus, terus tingkatkan!':'💪 Tetap semangat, pelajari lagi materinya.'}</p></div>
+  <div class="kartu"><h3>📊 Capaian per Materi</h3><div class="tabel-wadah"><table class="hasil"><tr><th>Materi</th><th>Benar</th><th class="tanpa-cetak">Belajar lagi</th></tr>
+  ${BAB.map(x=>`<tr><td>${x[0]}</td><td>${x[1].filter(betul).length} / ${x[1].length}</td><td class="tanpa-cetak"><button onclick="buka('${x[2]}')">Buka materi</button></td></tr>`).join('')}</table></div></div>
+  <div class="kartu"><h3>🔍 Pembahasan</h3><div class="tabel-wadah"><table class="hasil"><tr><th>No</th><th>Jawabanmu</th><th>Pembahasan</th></tr>
+  ${semua.map(i=>`<tr><td>${i<20?i+1:'B'+(i-19)}</td><td class="${betul(i)?'benar-t':'salah-t'}">${betul(i)?'✅':'❌'} ${tampil(i,u.j[i])}</td><td>${aman(i<20?PG[i][3]:ISIAN[i-20][2])}</td></tr>`).join('')}</table></div>
+  <div class="baris tengah tanpa-cetak"><button onclick="window.print()">🖨️ Cetak / Simpan PDF</button><button class="utama" onclick="u=null;soal()">Ulangi / siswa berikutnya</button></div></div>`;
+}
+
+const RENDER={beranda,bilangan,hitung,kali,kalimat,game,soal};
+buka('beranda');
+</script>
+</body>
+</html>
